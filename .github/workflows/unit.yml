@@ -9,15 +9,18 @@ on:
 
 permissions:
   contents: read
-  # setup-mise takes its tools through nora only (3-day hold, issues-maestra#1649). A fork PR gets no OIDC
-  # token, so these jobs fail there on purpose: no unheld download as a fallback. To check a fork's
-  # change, push it to a branch of this repository.
-  id-token: write
+
+# setup-mise takes its tools through nora only (3-day hold, issues-maestra#1649): every job below gets
+# id-token: write for that. A fork PR gets no OIDC token, so these jobs fail there on purpose: no unheld
+# download as a fallback. To check a fork's change, push it to a branch of this repository.
 
 jobs:
   lint-jsonschema:
     name: Lint JSON Schemas
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # setup-mise: tools through nora
     steps:
       - name: Checkout code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -32,6 +35,9 @@ jobs:
   gofmt:
     name: Check gofmt
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # setup-mise: tools through nora
     steps:
       - name: Checkout code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -45,6 +51,9 @@ jobs:
   lint-go:
     name: Lint Go
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # setup-mise: tools through nora
     steps:
       - name: Checkout code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -68,6 +77,9 @@ jobs:
   test-unit:
     name: Test Unit
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # setup-mise: tools through nora
     steps:
       - name: Checkout code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -85,6 +97,9 @@ jobs:
   build-ui:
     name: Verify UI bundles
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # setup-mise: tools through nora
     steps:
       - name: Checkout code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
